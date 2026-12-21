@@ -506,6 +506,7 @@
 
         var content =
             'X-IA TEXT CLEANER — versión 1.0.0\n\n' +
+            'Autor: CXB\n\n' +
             'Herramienta local y sin conexión para limpiar texto copiado\n' +
             'de respuestas generadas por inteligencias artificiales.\n\n' +
             'Todo el procesamiento se realiza en este equipo. La aplicación\n' +

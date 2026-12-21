@@ -12,6 +12,10 @@ Instalador Windows (NSIS, x64): [XIA-TEXT-CLEANER-Setup-1.0.0.exe](https://githu
 
 Más versiones en la [página de releases](https://github.com/cxbxcore/X-AI-TEXT-CLEANER/releases).
 
+## Autor
+
+CXB
+
 ## Capturas
 
 ![Ventana inicial](screenshots/empty-state.png)

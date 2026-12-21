@@ -2,7 +2,7 @@
   "name": "xia-text-cleaner",
   "version": "1.0.0",
   "description": "X-IA TEXT CLEANER - limpiador local de texto generado por IA. Sin conexion a internet, sin telemetria.",
-  "author": "X-IA",
+  "author": "CXB",
   "private": true,
   "main": "main.js",
   "engines": {
@@ -22,7 +22,7 @@
   "build": {
     "appId": "com.xia.textcleaner",
     "productName": "X-IA TEXT CLEANER",
-    "copyright": "X-IA",
+    "copyright": "CXB",
     "files": [
       "main.js",
       "preload.js",
