@@ -6,6 +6,12 @@ Herramienta local y sin conexión para limpiar texto copiado de respuestas gener
 
 Disponible como aplicación de escritorio (Electron, Windows) y como servidor local de Node.js.
 
+## Descarga
+
+Instalador Windows (NSIS, x64): [XIA-TEXT-CLEANER-Setup-1.0.0.exe](https://github.com/cxbxcore/X-AI-TEXT-CLEANER/releases/download/v1.0.0/XIA-TEXT-CLEANER-Setup-1.0.0.exe)
+
+Más versiones en la [página de releases](https://github.com/cxbxcore/X-AI-TEXT-CLEANER/releases).
+
 ## Capturas
 
 ![Ventana inicial](screenshots/empty-state.png)
