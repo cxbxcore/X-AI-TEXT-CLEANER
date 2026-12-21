@@ -1,0 +1,16 @@
+{
+  "_comentario": "Frases/muletillas de IA a eliminar. 'replacement': null significa eliminar. Edita libremente este archivo con cualquier editor de texto; los cambios se aplican al recargar la aplicación.",
+  "phrases": [
+    { "phrase": "Por ejemplo,", "replacement": null },
+    { "phrase": "P. ej.,", "replacement": null },
+    { "phrase": "Cabe destacar que", "replacement": null },
+    { "phrase": "Es importante señalar que", "replacement": null },
+    { "phrase": "En este sentido,", "replacement": null },
+    { "phrase": "En conclusión,", "replacement": null },
+    { "phrase": "A continuación,", "replacement": null },
+    { "phrase": "Como se mencionó anteriormente,", "replacement": null },
+    { "phrase": "Vale la pena mencionar que", "replacement": null },
+    { "phrase": "No cabe duda de que", "replacement": null },
+    { "phrase": "En definitiva,", "replacement": null }
+  ]
+}

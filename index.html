@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-IA TEXT CLEANER</title>
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== MENÚ SUPERIOR ===================== -->
+<div class="menu-bar" id="menuBar">
+    <div class="menu-item" data-menu="archivo">
+        Archivo
+        <div class="menu-dropdown">
+            <div class="menu-option" data-action="new">Nuevo <span class="shortcut">Ctrl+N</span></div>
+            <div class="menu-option" data-action="open">Abrir archivo .txt... <span class="shortcut">Ctrl+O</span></div>
+            <div class="menu-separator"></div>
+            <div class="menu-option" data-action="save-txt">Guardar resultado como .txt... <span class="shortcut">Ctrl+S</span></div>
+            <div class="menu-option" data-action="save-md">Guardar resultado como .md...</div>
+            <div class="menu-separator"></div>
+            <div class="menu-option" data-action="exit">Salir</div>
+        </div>
+    </div>
+    <div class="menu-item" data-menu="editar">
+        Editar
+        <div class="menu-dropdown">
+            <div class="menu-option" data-action="undo">Deshacer <span class="shortcut">Ctrl+Z</span></div>
+            <div class="menu-option" data-action="redo">Rehacer <span class="shortcut">Ctrl+Y</span></div>
+            <div class="menu-separator"></div>
+            <div class="menu-option" data-action="cut">Cortar <span class="shortcut">Ctrl+X</span></div>
+            <div class="menu-option" data-action="copy">Copiar <span class="shortcut">Ctrl+C</span></div>
+            <div class="menu-option" data-action="paste">Pegar <span class="shortcut">Ctrl+V</span></div>
+            <div class="menu-separator"></div>
+            <div class="menu-option" data-action="select-all">Seleccionar todo <span class="shortcut">Ctrl+A</span></div>
+        </div>
+    </div>
+    <div class="menu-item" data-menu="opciones">
+        Opciones
+        <div class="menu-dropdown">
+            <div class="menu-option" data-action="open-options">Configurar limpieza...</div>
+        </div>
+    </div>
+    <div class="menu-item" data-menu="ayuda">
+        Ayuda
+        <div class="menu-dropdown">
+            <div class="menu-option" data-action="show-about">Acerca de</div>
+            <div class="menu-option" data-action="show-functions">Lista breve de funciones</div>
+            <div class="menu-option" data-action="show-config-location">Ubicación de archivos de configuración</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== BARRA DE BOTONES ===================== -->
+<div class="button-bar">
+    <button class="xia-btn" id="btnPaste">PASTE</button>
+    <button class="xia-btn" id="btnClean">LIMPIAR</button>
+    <button class="xia-btn secondary" id="btnCopyResult">COPIAR RESULTADO</button>
+    <button class="xia-btn secondary" id="btnClearAll">BORRAR TODO</button>
+</div>
+
+<!-- ===================== ÁREA DE TEXTO ===================== -->
+<div class="split-area" id="splitArea">
+    <div class="text-panel text-panel-original" id="originalPanel">
+        <div class="text-panel-title">TEXTO ORIGINAL</div>
+        <textarea class="xia-textarea" id="originalText" spellcheck="false" placeholder="Pega aquí el texto copiado de una IA (Ctrl+V o el botón PASTE)..."></textarea>
+    </div>
+    <div class="splitter" id="splitter"></div>
+    <div class="text-panel text-panel-result" id="resultPanel">
+        <div class="text-panel-title">TEXTO LIMPIO</div>
+        <textarea class="xia-textarea" id="resultText" spellcheck="false" readonly placeholder="El resultado limpio aparecerá aquí tras pulsar LIMPIAR..."></textarea>
+    </div>
+</div>
+
+<!-- ===================== BARRA DE ESTADO ===================== -->
+<div class="status-bar">
+    <span>Caracteres originales: <span class="value" id="statOriginal">0</span></span>
+    <span>Caracteres finales: <span class="value" id="statFinal">0</span></span>
+    <span>Cambios realizados: <span class="value" id="statChanges">0</span></span>
+</div>
+
+<!-- ===================== MODAL: OPCIONES ===================== -->
+<div class="modal-overlay" id="optionsModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Opciones de limpieza — X-IA TEXT CLEANER</span>
+            <span class="close-x" data-close-modal="optionsModal">✕</span>
+        </div>
+        <div class="modal-body">
+            <div class="option-section-label">── FORMATO ──────────────────────────</div>
+            <div class="option-row">
+                <input type="checkbox" id="optRemoveMarkdown">
+                <label for="optRemoveMarkdown">Eliminar formato Markdown (incluye emojis)</label>
+            </div>
+            <div class="option-row indent">
+                <input type="checkbox" id="optRemoveNumberedLists">
+                <label for="optRemoveNumberedLists">También eliminar listas numeradas (1. 2. 3.)</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="optKeepCodeBlocks">
+                <label for="optKeepCodeBlocks">Conservar bloques de código sin modificar</label>
+            </div>
+
+            <div class="option-section-label">── CARACTERES ───────────────────────</div>
+            <div class="option-row">
+                <input type="checkbox" id="optRemoveUnicode">
+                <label for="optRemoveUnicode">Eliminar caracteres Unicode invisibles</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="optNormalizeQuotes">
+                <label for="optNormalizeQuotes">Normalizar comillas (&ldquo; &rdquo; → " ")</label>
+            </div>
+
+            <div class="option-section-label">── ESPACIOS Y LÍNEAS ────────────────</div>
+            <div class="option-row">
+                <input type="checkbox" id="optNormalizeSpaces">
+                <label for="optNormalizeSpaces">Reducir espacios repetidos</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="optRemoveEmptyLines">
+                <label for="optRemoveEmptyLines">Eliminar líneas vacías</label>
+            </div>
+            <div class="option-row indent">
+                <input type="checkbox" id="optKeepParagraphBreaks">
+                <label for="optKeepParagraphBreaks">Mantener saltos de párrafo</label>
+            </div>
+
+            <div class="option-section-label">── GUIONES LARGOS (—) ───────────────</div>
+            <div class="option-row">
+                <input type="checkbox" id="optReplaceDashes">
+                <label for="optReplaceDashes">Sustituir guiones largos</label>
+            </div>
+            <div class="option-row indent">
+                <input type="checkbox" id="optIncludeEnDash">
+                <label for="optIncludeEnDash">Incluir también el guion mediano (–)</label>
+            </div>
+            <select class="xia-select" id="optDashMode">
+                <option value="parentheses">Reemplazar por paréntesis (predeterminado)</option>
+                <option value="commas">Reemplazar por comas</option>
+                <option value="normalDash">Reemplazar por guion normal</option>
+                <option value="removeOnly">Eliminar solamente el carácter</option>
+            </select>
+
+            <div class="option-section-label">── AVANZADO (puede alterar el texto) ─</div>
+            <div class="option-row">
+                <input type="checkbox" id="optRemovePhrases">
+                <label for="optRemovePhrases">Eliminar frases innecesarias / muletillas de IA</label>
+            </div>
+            <div class="option-warning">⚠ Puede cambiar el estilo o el significado del texto. Editable en config/phrases.json</div>
+
+            <div class="option-row">
+                <input type="checkbox" id="optRemoveWatermarks">
+                <label for="optRemoveWatermarks">Eliminar marcas de agua (config/watermarks.json)</label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="xia-btn secondary" data-close-modal="optionsModal">Cancelar</button>
+            <button class="xia-btn" id="btnSaveOptions">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== MODAL: INFORMACIÓN (Ayuda) ===================== -->
+<div class="modal-overlay" id="infoModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span id="infoModalTitle">Información</span>
+            <span class="close-x" data-close-modal="infoModal">✕</span>
+        </div>
+        <div class="modal-body">
+            <div class="info-text" id="infoModalContent"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="xia-btn" data-close-modal="infoModal">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fileInput" class="hidden-file-input" accept=".txt">
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="js/cleaning/codeBlockGuard.js"></script>
+<script src="js/cleaning/unicodeInvisibleCleaner.js"></script>
+<script src="js/cleaning/emojiRemover.js"></script>
+<script src="js/cleaning/markdownCleaner.js"></script>
+<script src="js/cleaning/quoteNormalizer.js"></script>
+<script src="js/cleaning/dashReplacer.js"></script>
+<script src="js/cleaning/spaceNormalizer.js"></script>
+<script src="js/cleaning/lineCleaner.js"></script>
+<script src="js/cleaning/phraseRemover.js"></script>
+<script src="js/cleaning/watermarkRemover.js"></script>
+<script src="js/cleaning/defaultOptions.js"></script>
+<script src="js/cleaning/pipeline.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

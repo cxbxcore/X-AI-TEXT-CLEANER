@@ -1,0 +1,344 @@
+/* =========================================================================
+   style.css — X-IA TEXT CLEANER
+   Estética inspirada en el Bloc de notas de Windows + Matrix:
+   fondo negro, texto verde, tipografía monoespaciada "semi digital".
+   ========================================================================= */
+
+:root {
+    --bg: #08090a;
+    --bg-panel: #0c0e0c;
+    --bg-input: #0a0d0a;
+    --green: #33ff66;
+    --green-bright: #78ffa0;
+    --green-dim: #1f7d33;
+    --green-border: #1f5a2f;
+    --green-hover: #143a1e;
+    --red-warning: #ff6b6b;
+    --font-mono: 'Consolas', 'Cascadia Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Menú superior ---------- */
+
+.menu-bar {
+    display: flex;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--green-border);
+    user-select: none;
+    flex: 0 0 auto;
+}
+
+.menu-item {
+    position: relative;
+    padding: 6px 14px;
+    cursor: pointer;
+    color: var(--green);
+}
+
+.menu-item:hover,
+.menu-item.open {
+    background: var(--green-hover);
+    color: var(--green-bright);
+}
+
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background: var(--bg-panel);
+    border: 1px solid var(--green-border);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    z-index: 50;
+}
+
+.menu-item.open .menu-dropdown {
+    display: block;
+}
+
+.menu-option {
+    padding: 7px 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.menu-option:hover {
+    background: var(--green-hover);
+    color: var(--green-bright);
+}
+
+.menu-option .shortcut {
+    color: var(--green-dim);
+    font-size: 12px;
+}
+
+.menu-separator {
+    height: 1px;
+    background: var(--green-border);
+    margin: 4px 0;
+}
+
+/* ---------- Barra de botones ---------- */
+
+.button-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--green-border);
+    flex: 0 0 auto;
+}
+
+button.xia-btn {
+    background: #10140f;
+    color: var(--green-bright);
+    border: 1px solid var(--green-border);
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+button.xia-btn:hover {
+    background: var(--green-hover);
+    border-color: var(--green);
+}
+
+button.xia-btn:active {
+    background: var(--green-dim);
+}
+
+button.xia-btn.secondary {
+    color: var(--green);
+}
+
+/* ---------- Área de texto con separador ajustable ---------- */
+
+.split-area {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+}
+
+.text-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    background: var(--bg);
+}
+
+.text-panel-original { flex: 1 1 50%; }
+.text-panel-result { flex: 1 1 50%; }
+
+.text-panel-title {
+    padding: 5px 10px;
+    font-weight: bold;
+    color: var(--green-bright);
+    font-size: 13px;
+    border-bottom: 1px solid var(--green-border);
+    flex: 0 0 auto;
+}
+
+textarea.xia-textarea {
+    flex: 1 1 auto;
+    width: 100%;
+    resize: none;
+    background: var(--bg-input);
+    color: var(--green);
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+textarea.xia-textarea::selection {
+    background: var(--green-dim);
+    color: #000;
+}
+
+.splitter {
+    flex: 0 0 5px;
+    background: var(--green-border);
+    cursor: col-resize;
+}
+
+.splitter:hover {
+    background: var(--green);
+}
+
+/* ---------- Barra de estado ---------- */
+
+.status-bar {
+    display: flex;
+    gap: 18px;
+    padding: 5px 12px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--green-border);
+    color: var(--green-dim);
+    font-size: 12px;
+    flex: 0 0 auto;
+}
+
+.status-bar span.value {
+    color: var(--green);
+}
+
+/* ---------- Diálogos modales (Opciones / Ayuda) ---------- */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--green-border);
+    width: min(520px, 92vw);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+.modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--green-border);
+    font-weight: bold;
+    color: var(--green-bright);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header .close-x {
+    cursor: pointer;
+    color: var(--green-dim);
+}
+.modal-header .close-x:hover { color: var(--green-bright); }
+
+.modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--green-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.option-section-label {
+    color: var(--green-bright);
+    font-weight: bold;
+    margin: 14px 0 6px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+}
+.option-section-label:first-child { margin-top: 0; }
+
+.option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.option-row.indent { margin-left: 22px; }
+
+.option-row input[type="checkbox"] {
+    accent-color: var(--green);
+    margin-top: 3px;
+}
+
+.option-row label {
+    cursor: pointer;
+}
+
+.option-warning {
+    color: var(--red-warning);
+    font-size: 12px;
+    margin-left: 22px;
+    margin-bottom: 6px;
+}
+
+select.xia-select {
+    background: var(--bg-input);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    font-family: var(--font-mono);
+    padding: 5px 8px;
+    margin-left: 22px;
+    margin-top: 4px;
+}
+
+.info-text {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.info-text code {
+    color: var(--green-bright);
+}
+
+.toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-panel);
+    border: 1px solid var(--green);
+    color: var(--green-bright);
+    padding: 8px 18px;
+    font-size: 13px;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+.hidden-file-input {
+    display: none;
+}
